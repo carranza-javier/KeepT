@@ -59,6 +59,18 @@ Your screen stays on your PC. Screenshots, recognized text and translations are 
 - [Development](docs/DEVELOPMENT.md): run it from source, the test tools, releases and the code layout.
 - [Credits and licenses](docs/CREDITS.md): the models and libraries KeepT is built on.
 
+## Contributing
+
+Ideas, bug reports and code are all welcome. Found a bug? [Open an issue](https://github.com/carranza-javier/KeepT/issues/new/choose) with the bug form, which asks for the few details needed to reproduce it. Got a question, or not sure whether something is a bug? Ask in [Discussions](https://github.com/carranza-javier/KeepT/discussions). If you're looking for something to work on, the issues labelled [good first issue](https://github.com/carranza-javier/KeepT/labels/good%20first%20issue) and [help wanted](https://github.com/carranza-javier/KeepT/labels/help%20wanted) are a good place to start.
+
+To set up the environment you need Windows 10 or 11, Python 3.12 or newer and Git. Clone the repository, create a virtual environment with `python -m venv .venv`, install everything with `.venv\Scripts\python -m pip install -r requirements-dev.txt` and start KeepT from the source with `.venv\Scripts\python -m keept --debug`. The first time you translate, KeepT downloads the models for that language pair, just like the installed app.
+
+Run the tests with `.venv\Scripts\python -m pytest`. They take less than a minute and need no real screen, and the same tests run automatically on every pull request. [Development](docs/DEVELOPMENT.md) explains the tools for testing the overlay without touching your mouse, how releases are built and where everything lives in the code.
+
+Before writing code, please open an issue (or comment on an existing one) to talk about what you want to change and how. That way nobody spends an evening on something that clashes with another change or with what KeepT is meant to be: one shortcut, one click, everything on your own PC. Once the plan is clear, fork the repository, create a branch with a short English name such as `fix-pill-position` or `add-czech`, and open a pull request that links the issue. Small, focused pull requests are much easier to review than big ones, and code, comments and commit messages are written in English.
+
+I review and approve every change myself before it is merged into `main`, so it may take a few days to get an answer. I'll be happy to help you get your pull request over the line.
+
 ## Code signing policy
 
 KeepT will apply for free code signing for open source projects through SignPath Foundation. Until the signing is approved and active, releases are published unsigned (hence the SmartScreen note above). Once it is active, signed releases carry this attribution, which SignPath Foundation requires:
