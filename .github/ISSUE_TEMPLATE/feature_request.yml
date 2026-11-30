@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest an idea or an improvement for KeepT.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping KeepT grow! Keep in mind what KeepT is about: one shortcut, one click, the translation right on top of the text, everything on your own PC.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Tell us about the situation where KeepT falls short today.
+      placeholder: When I translate a spreadsheet, ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+      description: Describe how it would work from the user's point of view.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered (optional)
+      description: Other ways to solve it, or how you work around it today.
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - "Yes, I'd like to open a pull request"
+        - Maybe, with some guidance
+        - No, just suggesting it
+    validations:
+      required: true

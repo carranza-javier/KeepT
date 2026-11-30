@@ -1,0 +1,88 @@
+name: Bug report
+description: Something in KeepT doesn't work as it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! The more precise you are, the faster it can be fixed.
+        Please don't attach screenshots with personal or private information on them.
+  - type: input
+    id: keept-version
+    attributes:
+      label: KeepT version
+      description: Right click the KeepT icon in the tray and choose "About KeepT", or look at the installer name.
+      placeholder: "0.10.0"
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      description: Press Win+R, type `winver` and press Enter.
+      placeholder: "Windows 11 24H2 (build 26100)"
+    validations:
+      required: true
+  - type: dropdown
+    id: source-language
+    attributes:
+      label: Source language
+      description: The language of the text on the screen.
+      options:
+        - German
+        - English
+        - Spanish
+        - French
+        - Italian
+        - Portuguese
+        - Dutch
+        - Polish
+        - Several languages on the same screen
+        - Other / not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: target-language
+    attributes:
+      label: Target language
+      description: The language you wanted the text translated into.
+      options:
+        - German
+        - English
+        - Spanish
+        - French
+        - Italian
+        - Portuguese
+        - Dutch
+        - Polish
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, step by step, and what did KeepT do? If the translation was wrong, paste the original text and the translation you got.
+      placeholder: |
+        1. Pressed F1 on a PDF in Edge
+        2. Clicked a paragraph
+        3. The translation appeared one line lower than the original
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: The translation should cover the original paragraph exactly.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot (optional)
+      description: Drag an image here. A screenshot of the overlay with the translation helps a lot, especially for position or rendering problems.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else? (optional)
+      description: Display scaling (100 %, 125 %, 150 %...), number of monitors, the app you were translating in, or the end of `%LOCALAPPDATA%\KeepT\keept.log`.
