@@ -73,7 +73,11 @@ def test_translation_requested_during_reload_waits_for_models():
     engine.shutdown()
 
 
-def test_languages_translate_in_parallel_and_queued_blocks_go_in_one_batch():
+def test_languages_translate_in_parallel_and_queued_blocks_go_in_one_batch(monkeypatch):
+    from keept import cpu
+
+    # Parallel languages need enough cores (CI runners have four, which means one at a time).
+    monkeypatch.setattr(cpu, "cores", lambda: 12)
     calls = []
 
     class Slow:
