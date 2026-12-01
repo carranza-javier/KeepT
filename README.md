@@ -50,12 +50,12 @@ Curious about what happens under the hood? Read [How KeepT works](docs/HOW-IT-WO
 
 ## Privacy, in short
 
-Your screen stays on your PC. Screenshots, recognized text and translations are never sent anywhere. There's no telemetry, because we don't want to know what you're reading. KeepT only goes online to download a language you've asked for and, once a day at most, to check for a new version (you can switch that off). The details are in [Privacy](docs/PRIVACY.md).
+Your screen stays on your PC. Screenshots, recognized text and translations are never sent anywhere. There's no telemetry, because we don't want to know what you're reading. KeepT only goes online to download a language you've asked for and, once a day at most, to check for a new version (you can switch that off). The details are in the [privacy policy](https://kettenki.com/keept/privacy).
 
 ## More reading
 
 - [How KeepT works](docs/HOW-IT-WORKS.md): languages, models, text recognition and how numbers are protected.
-- [Privacy](docs/PRIVACY.md): exactly what goes over the network, and what never does.
+- [Privacy policy](https://kettenki.com/keept/privacy): exactly what goes over the network, and what never does.
 - [Development](docs/DEVELOPMENT.md): run it from source, the test tools, releases and the code layout.
 - [Credits and licenses](docs/CREDITS.md): the models and libraries KeepT is built on.
 
@@ -81,7 +81,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 - **Team roles:**
   - Committers and reviewers: [Javier Carranza](https://github.com/carranza-javier), author and maintainer. Changes proposed by anyone else are reviewed before they are merged.
   - Approvers: [Javier Carranza](https://github.com/carranza-javier). Every signing request is approved manually.
-- **Privacy policy:** see [Privacy](docs/PRIVACY.md). KeepT transfers no information about the user or the screen. Its only network requests are the model downloads and the optional update check described there, which are also explained (and can be turned off) during installation.
+- **Privacy policy:** see the [privacy policy](https://kettenki.com/keept/privacy). KeepT transfers no information about the user or the screen. Its only network requests are the model downloads and the optional update check described there, which are also explained (and can be turned off) during installation.
 - Third party components keep their own licenses, are listed in [Credits and licenses](docs/CREDITS.md) and are included unsigned.
 
 ## License
