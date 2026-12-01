@@ -75,6 +75,10 @@ class UpdateChecker(QObject):
         self.available: Release | None = None
 
     def due(self) -> bool:
+        from .platform.msix import is_packaged
+
+        if is_packaged():  # the Microsoft Store delivers updates
+            return False
         return bool(self.config.check_updates) and time.time() - float(self.config.last_update_check or 0) >= CHECK_EVERY_S
 
     def check_if_due(self) -> None:

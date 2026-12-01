@@ -16,11 +16,23 @@ def _env_dir(var: str, fallback: Path) -> Path:
     return Path(value) if value else fallback
 
 
+def _package_cache() -> Path | None:
+    """The MSIX package's own data folder (Store build), deleted on uninstall."""
+    if sys.platform != "win32":
+        return None
+    from .platform.msix import package_cache_dir
+
+    return package_cache_dir()
+
+
 def config_dir() -> Path:
     """Roaming settings folder, e.g. %APPDATA%\\KeepT."""
     override = os.environ.get("KEEPT_CONFIG_DIR")
     if override:
         return Path(override)
+    cache = _package_cache()
+    if cache:
+        return cache / "Roaming" / APP_NAME
     if sys.platform == "win32":
         base = _env_dir("APPDATA", Path.home() / "AppData" / "Roaming")
     else:
@@ -30,6 +42,9 @@ def config_dir() -> Path:
 
 def data_dir() -> Path:
     """Local (non roaming) data folder, e.g. %LOCALAPPDATA%\\KeepT."""
+    cache = _package_cache()
+    if cache:
+        return cache / "Local" / APP_NAME
     if sys.platform == "win32":
         base = _env_dir("LOCALAPPDATA", Path.home() / "AppData" / "Local")
     else:

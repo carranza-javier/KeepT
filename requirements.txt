@@ -5,6 +5,7 @@ ctranslate2==4.9.1
 sentencepiece==0.2.3
 sacremoses==0.2.0
 winrt-runtime==4.2.1
+winrt-Windows.ApplicationModel==4!10.0.28000.2957
 winrt-Windows.Foundation==4!10.0.28000.2957
 winrt-Windows.Foundation.Collections==4!10.0.28000.2957
 winrt-Windows.Globalization==4!10.0.28000.2957

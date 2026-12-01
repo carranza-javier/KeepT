@@ -184,10 +184,11 @@ class Tray:
         models_menu.addSeparator()
         models_menu.addAction(i18n.tr("tray_models_open")).triggered.connect(self._open_models)
 
-        upd = m.addAction(i18n.tr("tray_updates"))
-        upd.setCheckable(True)
-        upd.setChecked(cfg.check_updates)
-        upd.triggered.connect(lambda checked: app.set_check_updates(checked))
+        if not services().is_packaged():  # the Store build gets its updates from the Store
+            upd = m.addAction(i18n.tr("tray_updates"))
+            upd.setCheckable(True)
+            upd.setChecked(cfg.check_updates)
+            upd.triggered.connect(lambda checked: app.set_check_updates(checked))
 
         m.addSeparator()
         m.addAction(i18n.tr("tray_about")).triggered.connect(self._about)

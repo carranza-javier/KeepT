@@ -91,6 +91,11 @@ class KeepTApp:
 
         self._warm_up()
         first_run = not self.config.first_run_done
+        if plat.is_packaged():
+            # Store build: the StartupTask can also be switched in Settings > Apps > Startup,
+            # so mirror its real state on every start. Updates come from the Store.
+            self.config.autostart = plat.autostart_enabled()
+            self.config.check_updates = False
         if first_run:
             # The installer owns the initial "start with Windows" choice; afterwards the tray
             # toggle does. Here we only mirror the real state.
@@ -307,9 +312,10 @@ class KeepTApp:
         self.tray.update_tooltip()
 
     def set_autostart(self, enabled: bool) -> None:
-        self.config.autostart = enabled
-        self.config.save()
         services().set_autostart(enabled)
+        # The Store build cannot re-enable a startup task the user turned off in Settings.
+        self.config.autostart = services().autostart_enabled() if services().is_packaged() else enabled
+        self.config.save()
 
     def set_languages(self, target: str, sources: list[str]) -> None:
         """Choice from the tray "Languages" window: download what is missing in the background
