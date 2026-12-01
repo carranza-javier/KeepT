@@ -567,6 +567,16 @@ _STRINGS = {
         'nl': 'Vertaalt je scherm rechtstreeks op je pc. Geen accounts, er verlaat niets je computer.',
         'pl': 'Tłumaczy ekran bezpośrednio na Twoim komputerze. Bez kont, nic nie opuszcza komputera.',
     },
+    'about_privacy': {
+        'de': 'Datenschutzerklärung',
+        'en': 'Privacy policy',
+        'es': 'Política de privacidad',
+        'fr': 'Politique de confidentialité',
+        'it': 'Informativa sulla privacy',
+        'pt': 'Política de privacidade',
+        'nl': 'Privacybeleid',
+        'pl': 'Polityka prywatności',
+    },
     'about_licenses_folder': {
         'de': 'Lizenztexte öffnen',
         'en': 'Open license texts',

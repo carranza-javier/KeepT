@@ -98,6 +98,16 @@ _version_file.write_text(
     encoding="utf-8",
 )
 
+# Per-Monitor V2 DPI awareness declared in the manifest too (KeepT also sets it at run time),
+# so the Windows App Certification Kit recognises the app as DPI aware.
+from PyInstaller.utils.win32.winmanifest import _DEFAULT_MANIFEST_XML  # noqa: E402
+
+_dpi = (b'<dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>'
+        b'<dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness>')
+_manifest = _DEFAULT_MANIFEST_XML if isinstance(_DEFAULT_MANIFEST_XML, bytes) else _DEFAULT_MANIFEST_XML.encode()
+_manifest = _manifest.replace(b"</windowsSettings>", _dpi + b"</windowsSettings>", 1)
+assert b"PerMonitorV2" in _manifest
+
 exe = EXE(
     pyz,
     a.scripts,
@@ -108,6 +118,7 @@ exe = EXE(
     console=False,
     disable_windowed_traceback=False,
     version=str(_version_file),
+    manifest=_manifest.decode("utf-8"),
     upx=False,
 )
 

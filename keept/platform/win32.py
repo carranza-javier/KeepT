@@ -12,7 +12,7 @@ import winreg
 from pathlib import Path
 from typing import Callable
 
-from . import MonitorInfo
+from . import MonitorInfo, msix
 
 log = logging.getLogger(__name__)
 
@@ -159,6 +159,8 @@ class WindowsServices:
                 log.debug("DPI awareness already set (error %s)", ctypes.get_last_error())
         except AttributeError:  # pragma: no cover - very old Windows
             shcore.SetProcessDpiAwareness(2)
+        if msix.is_packaged():  # the package already gives the process its identity
+            return
         try:  # own taskbar/tray identity instead of python.exe
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("KeepT")
         except Exception:  # pragma: no cover
@@ -204,13 +206,20 @@ class WindowsServices:
 
     def installer_option(self, name: str):
         """A DWORD written by the installer under HKCU\\Software\\KeepT, or None."""
+        if msix.is_packaged():  # Store build: no Inno Setup installer (ignore a side by side one)
+            return None
         try:
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\KeepT") as k:
                 return winreg.QueryValueEx(k, name)[0]
         except OSError:
             return None
 
+    def is_packaged(self) -> bool:
+        return msix.is_packaged()
+
     def autostart_enabled(self) -> bool:
+        if msix.is_packaged():
+            return msix.startup_task_enabled()
         try:
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _RUN_KEY) as k:
                 winreg.QueryValueEx(k, _RUN_VALUE)
@@ -219,6 +228,9 @@ class WindowsServices:
             return False
 
     def set_autostart(self, enabled: bool) -> None:
+        if msix.is_packaged():  # StartupTask from the manifest, never the Run key
+            msix.set_startup_task(enabled)
+            return
         try:
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
                 if enabled:

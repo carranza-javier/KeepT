@@ -41,6 +41,16 @@ To build locally for testing (local builds are never signed or published):
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\keept.iss
 ```
 
+### Microsoft Store package
+
+`tools/build_msix.py` turns the PyInstaller folder into an unsigned x64 MSIX (the Store signs it). It needs `makeappx.exe` and `makepri.exe` from the Windows SDK or the `Microsoft.Windows.SDK.BuildTools` NuGet package:
+
+```powershell
+.venv\Scripts\python tools\build_msix.py --sdk-bin <folder with makeappx.exe>   # -> dist\msix\KeepT-X.Y.Z.0-x64.msix
+```
+
+The same `KeepT.exe` notices when it runs inside the package: it starts with Windows through the manifest's StartupTask instead of the Run key, skips the GitHub update check and keeps its settings, models and log in the package folder, which Windows deletes on uninstall.
+
 ## Where things live
 
 ```
